@@ -1,0 +1,280 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef4f8;
+    color: #1f2937;
+}
+
+.hero {
+    background: linear-gradient(135deg, #0f766e, #0ea5e9);
+    color: white;
+    padding: 45px 8%;
+    border-bottom-left-radius: 35px;
+    border-bottom-right-radius: 35px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.tag {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+    font-weight: bold;
+    opacity: 0.9;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-top: 10px;
+}
+
+.hero h2 {
+    font-size: 28px;
+    margin-top: 5px;
+    font-weight: 400;
+}
+
+.descripcion {
+    margin-top: 14px;
+    max-width: 650px;
+    line-height: 1.6;
+    font-size: 17px;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 1250px;
+    margin: 30px auto;
+}
+
+.resumen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.resumen-card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.12);
+}
+
+.resumen-card span {
+    font-size: 36px;
+    font-weight: bold;
+    color: #0f766e;
+}
+
+.resumen-card p {
+    margin-top: 8px;
+    font-weight: bold;
+    color: #475569;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card,
+.tabla-card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.12);
+}
+
+.card h3,
+.tabla-card h3 {
+    margin-bottom: 18px;
+    color: #0f766e;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: bold;
+    margin-top: 12px;
+    margin-bottom: 6px;
+    color: #334155;
+}
+
+input,
+select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+}
+
+button {
+    margin-top: 18px;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: #0f766e;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #115e59;
+    transform: translateY(-1px);
+}
+
+.btn-secundario {
+    margin-top: 0;
+    padding: 9px 14px;
+    background: #0284c7;
+    font-size: 13px;
+}
+
+.btn-secundario:hover {
+    background: #0369a1;
+}
+
+.btn-cancelar {
+    background: #dc2626;
+    padding: 9px 12px;
+    font-size: 13px;
+    margin: 0;
+}
+
+.btn-cancelar:hover {
+    background: #b91c1c;
+}
+
+.btn-deshabilitado {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+.btn-deshabilitado:hover {
+    background: #94a3b8;
+    transform: none;
+}
+
+.mensaje {
+    padding: 15px 18px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+.mensaje.exito {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.mensaje.error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.oculto {
+    display: none;
+}
+
+.tablas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 28px;
+}
+
+.ancho-completo {
+    grid-column: 1 / -1;
+}
+
+.tabla-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+th {
+    background: #e0f2fe;
+    color: #075985;
+    text-align: left;
+    padding: 12px;
+    font-size: 14px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.estado {
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.programada {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.cancelada {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+
+@media (max-width: 950px) {
+    .grid,
+    .tablas,
+    .resumen {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero h2 {
+        font-size: 22px;
+    }
+}

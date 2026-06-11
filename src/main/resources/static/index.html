@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sur Salud | Gestión de Citas Médicas</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="app.js"></script>
+</head>
+<body>
+
+<header class="hero">
+    <div>
+        <p class="tag">Sistema en la nube</p>
+        <h1>Sur Salud</h1>
+        <h2>Gestión de citas médicas</h2>
+        <p class="descripcion">
+            Registra pacientes, médicos y agenda citas de forma centralizada,
+            evitando duplicidad de horarios.
+        </p>
+    </div>
+</header>
+
+<main class="contenedor">
+
+    <section class="resumen">
+        <div class="resumen-card">
+            <span id="totalPacientes">0</span>
+            <p>Pacientes</p>
+        </div>
+        <div class="resumen-card">
+            <span id="totalMedicos">0</span>
+            <p>Médicos</p>
+        </div>
+        <div class="resumen-card">
+            <span id="totalCitas">0</span>
+            <p>Citas</p>
+        </div>
+    </section>
+
+    <section id="mensaje" class="mensaje oculto"></section>
+
+    <section class="grid">
+
+        <article class="card">
+            <h3>Registrar paciente</h3>
+
+            <form id="formPaciente">
+                <label>Nombre completo</label>
+                <input type="text" id="pacienteNombre" required>
+
+                <label>Documento</label>
+                <input type="text" id="pacienteDocumento" required>
+
+                <label>Teléfono</label>
+                <input type="text" id="pacienteTelefono" required>
+
+                <label>Correo</label>
+                <input type="email" id="pacienteCorreo">
+
+                <button type="submit">Guardar paciente</button>
+            </form>
+        </article>
+
+        <article class="card">
+            <h3>Registrar médico</h3>
+
+            <form id="formMedico">
+                <label>Nombre completo</label>
+                <input type="text" id="medicoNombre" required>
+
+                <label>Especialidad</label>
+                <input type="text" id="medicoEspecialidad" required>
+
+                <label>Consultorio</label>
+                <input type="text" id="medicoConsultorio" required>
+
+                <button type="submit">Guardar médico</button>
+            </form>
+        </article>
+
+        <article class="card">
+            <h3>Agendar cita médica</h3>
+
+            <form id="formCita">
+                <label>Fecha</label>
+                <input type="date" id="citaFecha" required>
+
+                <label>Hora</label>
+                <input type="time" id="citaHora" required>
+
+                <label>Paciente</label>
+                <select id="citaPaciente" required>
+                    <option value="">Seleccione un paciente</option>
+                </select>
+
+                <label>Médico</label>
+                <select id="citaMedico" required>
+                    <option value="">Seleccione un médico</option>
+                </select>
+
+                <button type="submit">Agendar cita</button>
+            </form>
+        </article>
+
+    </section>
+
+    <section class="tablas">
+
+        <article class="tabla-card">
+            <div class="tabla-header">
+                <h3>Pacientes registrados</h3>
+                <button class="btn-secundario" onclick="cargarDatos()">Actualizar</button>
+            </div>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Documento</th>
+                        <th>Teléfono</th>
+                        <th>Correo</th>
+                    </tr>
+                    </thead>
+                    <tbody id="tablaPacientes"></tbody>
+                </table>
+            </div>
+        </article>
+
+        <article class="tabla-card">
+            <div class="tabla-header">
+                <h3>Médicos registrados</h3>
+                <button class="btn-secundario" onclick="cargarDatos()">Actualizar</button>
+            </div>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Especialidad</th>
+                        <th>Consultorio</th>
+                    </tr>
+                    </thead>
+                    <tbody id="tablaMedicos"></tbody>
+                </table>
+            </div>
+        </article>
+
+        <article class="tabla-card ancho-completo">
+            <div class="tabla-header">
+                <h3>Agenda de citas</h3>
+                <button class="btn-secundario" onclick="cargarDatos()">Actualizar</button>
+            </div>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Paciente</th>
+                        <th>Médico</th>
+                        <th>Estado</th>
+                        <th>Acción</th>
+                    </tr>
+                    </thead>
+                    <tbody id="tablaCitas"></tbody>
+                </table>
+            </div>
+        </article>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>Aplicación académica desarrollada con Spring Boot, API REST, JPA/Hibernate y H2.</p>
+</footer>
+
+</body>
+</html>
